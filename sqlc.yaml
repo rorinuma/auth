@@ -1,0 +1,19 @@
+version: "2"
+
+sql:
+  - engine: "postgresql"
+    schema: "internal/store/psql/schema"
+    queries: "internal/store/psql/queries"
+    gen:
+      go:
+        package: "sqlc"
+        out: "internal/store/psql/sqlc"
+        sql_package: "pgx/v5"
+        overrides:
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"
+
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+    database:
+      uri: ${DATABASE_URL}
